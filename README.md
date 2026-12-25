@@ -16,6 +16,7 @@ SISTECH EARTH(https://signspark.github.io/sistech-earth/)를 건드리지 않고
 | `exp/index.json` | 실험 목록 (메뉴 › 실험에 표시) |
 | `exp/<이름>.js` | 실험 하나 = 파일 하나 |
 | `exp/sample-pin.js` | 새 실험을 만들 때 복사하는 예시 |
+| `takeoff/` | 외벽 물량 확인 시험판 (IDEA-002). CityGML을 브라우저에서만 읽고 전송하지 않음. `sample.gml`은 가상 건물. 실제 건물 GML·사진은 저장소에 넣지 않음 |
 | `ideas/` | 7Eyes 적용 가이드 (읽기용 페이지, 메뉴 › 적용 가이드). 새 가이드는 `idea-번호.html`을 만들고 `ideas/index.html`과 `lab-core.js` 메뉴에 한 줄씩 추가 |
 
 ## EARTH 호환 전역 (실험 코드가 그대로 쓰는 이름)

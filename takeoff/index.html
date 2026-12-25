@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>외벽 물량 확인 · SISTECH LAB</title>
+<meta name="description" content="CityGML 건물 모델에서 벽·창 면적 후보를 뽑고 사람이 확정한 것만 합계에 넣는 시험판">
+<link rel="stylesheet" href="takeoff.css">
+</head>
+<body>
+<header><span class="brand">SISTECH <i>LAB</i></span><h1>외벽 물량 확인 <small>시험판</small></h1><nav><a href="../ideas/idea-002.html">서비스 방향</a><a href="../">3D 실험실로</a></nav></header>
+<main>
+<section id="open">
+  <h2>건물 모델 열기</h2>
+  <p>CityGML LOD3 파일을 엽니다. 사진 폴더까지 있는 폴더를 고르면 실제 외벽 사진 위에서 확인할 수 있습니다. 파일은 이 브라우저에서만 읽고 어디에도 올리지 않습니다.</p>
+  <div class="bar">
+    <button id="bDir" class="main">폴더 열기</button><button id="bFile">GML 파일 열기</button><button id="bSample">예시 건물로 해 보기</button>
+    <input id="fDir" type="file" webkitdirectory hidden><input id="fFile" type="file" accept=".gml,.xml" multiple hidden>
+  </div>
+  <div id="pick" hidden><label>건물 찾기 <input id="q" type="search" autocomplete="off"></label><span id="pickN" class="dim"></span><ul id="files"></ul></div>
+</section>
+<p id="msg" role="status" aria-live="polite"></p>
+<div id="work" hidden>
+  <section id="sum">
+    <div class="ttl"><h2 id="name"></h2><span id="grade"></span></div>
+    <dl id="nums"></dl>
+    <div id="prog"><i></i></div><p id="progT" class="dim"></p>
+    <div class="bar form">
+      <label>확인한 사람 <input id="who" type="text" maxlength="40" autocomplete="off"></label>
+      <label>모델 자료 날짜 <input id="src" type="date"></label>
+      <label>이보다 작은 창은 빼지 않음 <input id="minA" type="number" min="0" max="20" step="0.1" value="0"> ㎡</label>
+      <span class="grow"></span><button id="bCsv">물량표 저장 (CSV)</button><button id="bPrint">확인서 인쇄·PDF</button>
+    </div>
+  </section>
+  <section id="elev">
+    <div id="tabs" role="tablist" aria-label="입면 방향"></div>
+    <div class="cols">
+      <div class="view">
+        <div class="bar"><button id="zOut" aria-label="축소">−</button><button id="zFit">맞춤</button><button id="zIn" aria-label="확대">+</button>
+          <button id="bPen" aria-pressed="false">빠진 창 그리기</button>
+          <label class="ck" id="phL" hidden><input id="ph" type="checkbox" checked> 외벽 사진</label>
+          <span id="legend"><b class="c">후보</b><b class="ok">확정</b><b class="fd">현장 확인</b><b class="no">아님</b></span></div>
+        <div id="scroll"><div id="stage"><canvas id="cv"></canvas></div></div>
+        <p class="dim">누르면 하나씩, 끌면 상자 안의 창을 한꺼번에 고릅니다. 벽도 함께 고르려면 Shift를 누르고 끕니다. “빠진 창 그리기”를 켜면 끄는 대로 창이 들어가고, 지울 때는 골라서 후보로 되돌립니다.</p>
+      </div>
+      <aside>
+        <h3 id="selT">고른 항목 없음</h3><p id="selD" class="dim"></p>
+        <div class="acts"><button data-s="ok" class="main">맞음 (확정)</button><button data-s="field">현장 확인</button><button data-s="no">아님</button><button data-s="">후보로 되돌리기</button></div>
+        <h3>이 방향에서 골라 담기</h3>
+        <div class="acts" id="quick"><button data-q="win">남은 창</button><button data-q="wall">남은 벽</button><button data-q="behind">뒤에 가린 벽</button><button data-q="hole">창 정보 없는 구멍</button><button data-q="field">현장 확인</button></div>
+        <p class="dim">골라 담은 뒤 위 버튼으로 정합니다. 한꺼번에 정한 항목은 물량표에 “묶음”으로 남습니다.</p>
+      </aside>
+    </div>
+    <h3 id="tblT"></h3>
+    <div class="tbl"><table><thead><tr><th>항목</th><th>종류</th><th>폭</th><th>높이</th><th>바닥에서</th><th>넓이</th><th>참고</th><th>상태</th></tr></thead><tbody id="rows"></tbody></table></div>
+  </section>
+  <section id="rules">
+    <h2>계산 규칙</h2>
+    <ul>
+      <li>벽과 그 벽의 창이 모두 정해져야 합계에 들어갑니다. 하나라도 후보나 현장 확인이면 그 벽 전체가 빠집니다.</li>
+      <li>순면적 = 확정한 벽의 바깥 테두리 넓이 − 확정한 창·문 넓이. 창을 “아님”으로 정하면 벽으로 봅니다.</li>
+      <li>모델은 창을 놓칠 수 있습니다. 놓친 창을 넣지 않으면 순면적이 실제보다 크게 나옵니다.</li>
+      <li>창틀, 창 옆면, 난간, 발코니 안쪽, 할증은 계산하지 않습니다. 모델에 없는 면은 여기에도 없습니다.</li>
+      <li>드론 모델로 만든 참고 물량입니다. 실측이나 준공도면이 아니며 균열·재료 성능·안전을 판단하지 않습니다.</li>
+    </ul>
+  </section>
+</div>
+</main>
+<div id="report"></div>
+<script src="takeoff.js"></script>
+</body>
+</html>

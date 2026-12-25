@@ -76,7 +76,9 @@ const MENUS = {
       { id:'opacity', q:'모델을 반투명하게', name:'투명도 (100 → 70 → 40%)', src:'', type:'action', run:()=>cycleOpacity() },
     ]},
     { id:'lab', name:'실험', icon:I.lab, items:[] },          // exp/index.json 목록 (켜면 주소 ?exp= 로 다시 불러옴)
-    { id:'analysis', name:'분석', icon:I.analysis, items:[] }, // EARTH addon이 분석 항목을 넣는 자리 (호환용)
+    { id:'analysis', name:'분석', icon:I.analysis, items:[
+      { id:'takeoff', q:'건물 모델에서 벽·창 넓이를 뽑아 확정하기', name:'외벽 물량 확인 (시험판)', src:'takeoff/ · CityGML 파일을 브라우저에서 열기', type:'action', run:()=>{ location.href='takeoff/'; } },
+    ] }, // EARTH addon이 분석 항목을 넣는 자리 (호환용)
     { id:'export', name:'내보내기', icon:I.export, items:[
       { id:'png', q:'화면을 저장', name:'PNG 저장', src:'현재 화면', type:'action', run:()=>savePng() },
       { id:'link', q:'지금 화면 주소 복사', name:'화면 주소 복사', src:'위치·켜진 실험 포함', type:'action', run:()=>copyLink() },
