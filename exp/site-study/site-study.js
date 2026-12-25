@@ -239,7 +239,7 @@
   // ---------- 화면 ----------
   function num(id, label, val, unit, ph, step) { return '<label class="ss-f"><span>' + label + '</span><i><input type="number" inputmode="decimal" min="0" step="' + (step || 'any') + '" data-ssin="' + id + '" value="' + (val == null ? '' : val) + '" placeholder="' + (ph == null ? '없음' : ph) + '"><em>' + unit + '</em></i></label>'; }
   function sel(id, label, opts, val) { return '<label class="ss-f"><span>' + label + '</span><select data-ssin="' + id + '">' + opts.map(function (o) { return '<option value="' + esc(o[0]) + '"' + (String(o[0]) === String(val) ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join('') + '</select></label>'; }
-  function swRow(id, label, on) { return '<div class="row"><span class="n">' + label + '</span><button class="sw" type="button" role="switch" data-ss="' + id + '" aria-checked="' + !!on + '" aria-label="' + label + '"></button></div>'; }
+  function swRow(id, label, on) { return '<div class="row"><span class="n">' + label + '</span><button class="sw" type="button" role="switch" data-ss="' + id + '" aria-checked="' + !!on + '" aria-label="' + label.replace(/<[^>]*>/g, '').trim() + '"></button></div>'; }
   var WARN = /지구단위계획|경관지구|고도지구|방화지구|방재지구|보호지구|문화|역사|보존|정비구역|재정비|재개발|개발제한|토지거래|군사|비행안전|대공방어|교육환경|상대보호|절대보호|접도|건축허가|개발행위|소로|중로|대로|광로/;
   function lotHtml() {
     var L = A.lot, o = A.o, c = A.ctx, tags = [];
