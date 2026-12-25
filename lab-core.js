@@ -66,6 +66,7 @@ const I = {
   lab:'<svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L4 19a2 2 0 0 0 2 3h12a2 2 0 0 0 2-3l-6-10V3"/><path d="M7 15h10"/></svg>',
   analysis:'<svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
   export:'<svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>',
+  ideas:'<svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/></svg>',
 };
 const MENUS = {
   site: [
@@ -79,6 +80,11 @@ const MENUS = {
     { id:'export', name:'내보내기', icon:I.export, items:[
       { id:'png', q:'화면을 저장', name:'PNG 저장', src:'현재 화면', type:'action', run:()=>savePng() },
       { id:'link', q:'지금 화면 주소 복사', name:'화면 주소 복사', src:'위치·켜진 실험 포함', type:'action', run:()=>copyLink() },
+    ]},
+    { id:'ideas', name:'적용 가이드', icon:I.ideas, items:[
+      { id:'idea-all', q:'영상·사이트 아이디어를 모아 보기', name:'가이드 목록', src:'ideas/', type:'action', run:()=>{ location.href='ideas/'; } },
+      { id:'idea-002', q:'어떤 고객에게 무엇부터 제공할지', name:'전국 건축물 서비스 방향', src:'IDEA-002 · 방향 제안', type:'action', run:()=>{ location.href='ideas/idea-002.html'; } },
+      { id:'idea-001', q:'외형에서 입면도·내부 세대 만들기', name:'3D 타일로 건축 도면', src:'IDEA-001 · 시험판', type:'action', run:()=>{ location.href='ideas/idea-001.html'; } },
     ]},
   ],
   earth: [],
