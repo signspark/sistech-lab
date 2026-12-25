@@ -1,0 +1,29 @@
+/* 신축 규모검토 — LAB 화면에 맞추는 부분만 (본 모양은 site-study.css, 7Eyes EARTH 와 같은 파일) */
+:root{
+  --fs-xs:12px;--fs-s:13px;--fs-m:15px;--font-num:var(--font);
+  --c-blue:var(--sky);--c-lime:var(--lime);--c-navy:var(--navy-950);--c-orange:var(--amber);
+  --text-sub:var(--text-dim);--text-orange:var(--amber);--tint-orange:rgba(242,166,90,.14);
+  --outline:var(--line-strong);--surface-solid:#06224A;--gray-1:#06224A;
+  --data-fill-opacity:.4;--data-ss-env:#4CC9F0;--data-model-bldg:#8E95A3;--data-model-ground:#B8BDC7;--data-road-white:#F2F4F8;
+}
+#ssPanel{position:fixed;right:14px;top:72px;width:360px;max-height:calc(100vh - 150px);z-index:22;display:none;flex-direction:column;overflow:hidden}
+#ssPanel.open{display:flex}
+#ssPanel .hd{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line)}
+#ssPanel .hd h2{margin:0;font-size:15px;flex:1}
+#ssPanel .hd button{color:var(--text-dim);font-size:18px;min-width:32px;min-height:32px}
+#ssPanel .body{overflow:auto;padding:12px 14px}
+#ssPanel .box{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+#ssPanel .row{min-height:44px;padding:6px 12px;border-top:0;border-bottom:1px solid var(--line)}
+#ssPanel .row:last-child{border-bottom:0}
+#ssPanel .row .n{flex:1;min-width:0}
+#ssPanel .sw{position:relative;width:40px;height:22px;flex:none;border-radius:11px;background:rgba(255,255,255,.16);padding:0}
+#ssPanel .sw::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:8px;background:#fff;transition:left .2s}
+#ssPanel .sw[aria-checked="true"]{background:var(--lime)}
+#ssPanel .sw[aria-checked="true"]::after{left:21px;background:var(--navy-950)}
+#ssPanel .btn{min-height:40px;border:1px solid var(--line-strong);border-radius:9px;padding:0 6px;color:var(--text)}
+#ssPanel .btn:hover{border-color:var(--lime)}
+#ssPanel .btn[aria-pressed="true"]{background:var(--lime);color:var(--navy-950);font-weight:700}
+@media (max-width:900px){#ssPanel{left:8px;right:8px;width:auto;top:auto;bottom:8px;max-height:56vh}}
+
+/* 어두운 패널에 맞춘 얇은 스크롤 막대 */
+#ssPanel, #ssPanel * { scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.28) transparent; }
